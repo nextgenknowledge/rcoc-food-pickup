@@ -2,7 +2,7 @@
 window.RCOC_CONFIG = {
   // Apps Script web app URL (ends in /exec). Leave empty for demo mode:
   // the site then runs on made-up data saved only in this browser.
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbyhqFVXjsekypPCaLoRYFnuXNk2h4llQmka2N-eZpUi7B1NF3t6RYjKHOQEYaKUxyyAEQ/exec",
   // OAuth client ID for member sign-in, from Google Cloud console (see README).
   GOOGLE_CLIENT_ID: "",
 
