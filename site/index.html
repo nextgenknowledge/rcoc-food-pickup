@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate Food · RCOC Food Pickup</title>
+<meta name="description" content="Have extra food? Schedule a free pickup within 5 miles of Ridgewood High School. Ridgewood Community Outreach Club volunteers take it to Families for Families in Wyckoff.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="11" width="22" height="18" rx="3" fill="#ffcf3f"/><path d="M11 11c0-4 2-6 5-6s5 2 5 6" stroke="#ffcf3f" stroke-width="2.5" fill="none"/><path d="M16 15c4 0 6 3 5 7-4 0-6-3-5-7z" fill="#1d5a34"/></svg>RCOC Food Pickup</a>
+    <nav><a href="board.html">Member board</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Have extra food? Leave it out. We'll pick it up.</h1>
+    <p>Free pickups within <span data-c="RADIUS_MILES">5</span> miles of <span data-c="SCHOOL_NAME">Ridgewood High School</span> by student volunteers from the <span data-c="CLUB_NAME">Ridgewood Community Outreach Club</span>. Everything goes to <span data-c="DROP_OFF">Families for Families in Wyckoff</span>.</p>
+  </div>
+</section>
+
+<main class="wrap page">
+  <div class="panel lift" id="form-panel">
+    <form id="f" novalidate>
+      <div class="err" id="err" role="alert"></div>
+
+      <fieldset>
+        <legend>What are you donating?</legend>
+        <div class="chips" id="food" role="group" aria-label="Kinds of food"></div>
+        <div class="field" style="margin-top:14px">
+          <label for="amount">About how much?</label>
+          <input type="text" id="amount" name="amount" maxlength="80" placeholder="e.g. 2 grocery bags" required>
+        </div>
+        <label class="check"><input type="checkbox" id="fridge"> <span>Some of it needs to stay cold (dairy, meat, frozen or prepared food)</span></label>
+        <div class="warn" id="cold-note" hidden>Cold food can't sit outside, so a member will knock and take it from you in person.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When and where</legend>
+        <div class="field">
+          <label for="address">Pickup address</label>
+          <p class="hint">Street, town and ZIP. We can only come within <span data-c="RADIUS_MILES">5</span> miles of <span data-c="SCHOOL_NAME">Ridgewood High School</span>.</p>
+          <input type="text" id="address" name="address" maxlength="200" autocomplete="street-address" placeholder="123 Main St, Ridgewood, NJ 07450" required>
+        </div>
+        <div class="row">
+          <div class="field date"><label for="date">Day</label><input type="date" id="date" name="date" required></div>
+          <div class="field"><label for="start">From</label><select id="start" name="start"></select></div>
+          <div class="field"><label for="end">Until</label><select id="end" name="end"></select></div>
+        </div>
+        <p class="hint" id="window-hint" style="margin-top:-4px"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>How should we get it?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="how" value="leave" id="how-leave" checked><span><b>I'll leave it out</b><small>No need to be home</small></span></label>
+          <label class="choice"><input type="radio" name="how" value="handoff" id="how-handoff"><span><b>Hand it to me</b><small>A member will knock</small></span></label>
+        </div>
+        <div class="field" id="spot-field" style="margin-top:14px">
+          <label for="spot">Where will it be?</label>
+          <input type="text" id="spot" name="spot" maxlength="160" placeholder="e.g. Front porch, in a blue cooler">
+        </div>
+        <div class="field">
+          <label for="photo">Photo of the food (optional)</label>
+          <input type="file" id="photo" accept="image/*">
+          <div class="photo-prev" id="photo-prev" hidden><img alt="Your photo"><button type="button" class="btn ghost small" id="photo-clear">Remove</button></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="row2">
+          <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" maxlength="80" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email for updates</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="phone">Phone (optional)</label><p class="hint">Only the member doing your pickup sees it.</p><input type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel"></div>
+        <div class="field"><label for="notes">Anything else we should know? (optional)</label><textarea id="notes" name="notes" maxlength="500" placeholder="Gate code, friendly dog, which door…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+      </fieldset>
+
+      <button class="btn big" type="submit" id="submit">Schedule pickup</button>
+      <p class="rules">Please only donate food that's sealed and not expired, or fresh whole produce. We'll email you when a member claims your pickup and when it's on its way to <span data-c="DROP_OFF">Families for Families</span>.</p>
+    </form>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li><span>Tell us what you have and pick a 2-hour window.</span></li>
+        <li><span>A club member claims it and you get an email.</span></li>
+        <li><span>They pick it up and take it to <span data-c="DROP_OFF">Families for Families</span>.</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Great to donate</h3>
+      <ul>
+        <li>Canned and boxed food</li>
+        <li>Fresh fruit and vegetables</li>
+        <li>Bread and baked goods</li>
+        <li>Sealed drinks and snacks</li>
+      </ul>
+      <h3 style="margin-top:14px">Please don't leave out</h3>
+      <ul>
+        <li>Anything opened or expired</li>
+        <li>Food that needs the fridge (choose "Hand it to me")</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer><div class="wrap"><span data-c="CLUB_NAME">Ridgewood Community Outreach Club</span> · Student volunteers, food goes to <span data-c="DROP_OFF">Families for Families in Wyckoff</span>.</div></footer>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="donate.js"></script>
+</body>
+</html>

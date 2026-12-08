@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Pickup · RCOC Food Pickup</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="11" width="22" height="18" rx="3" fill="#ffcf3f"/><path d="M11 11c0-4 2-6 5-6s5 2 5 6" stroke="#ffcf3f" stroke-width="2.5" fill="none"/><path d="M16 15c4 0 6 3 5 7-4 0-6-3-5-7z" fill="#1d5a34"/></svg>RCOC Food Pickup</a>
+    <nav><a href="index.html">Donate food</a></nav>
+  </div>
+</header>
+<section class="hero" style="padding-bottom:44px"><div class="wrap"><h1 id="title">Your pickup</h1></div></section>
+<main class="wrap" style="max-width:720px;padding-bottom:60px">
+  <div class="panel lift" id="box" aria-live="polite"><p class="muted">Loading…</p></div>
+</main>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+{
+  const R = window.RCOC;
+  const box = document.getElementById("box");
+  const q = new URLSearchParams(location.search);
+  const id = q.get("id") || "", token = q.get("t") || "";
+  R.demoBanner();
+
+  async function load() {
+    if (!id || !token) { box.innerHTML = '<div class="err">This link is missing some details. Use the link from your confirmation email.</div><a class="btn" href="index.html">Schedule a pickup</a>'; return; }
+    try { render((await R.call("status", { id: id, token: token })).pickup); }
+    catch (e) { box.innerHTML = '<div class="err">' + R.esc(e.message) + '</div><a class="btn" href="index.html">Schedule a pickup</a>'; }
+  }
+
+  function render(p) {
+    document.getElementById("title").textContent = "Pickup #" + p.id;
+    const order = ["Open", "Claimed", "Picked up", "Delivered"];
+    const at = order.indexOf(p.status);
+    const steps = [
+      ["Scheduled", R.windowText(p.date, p.start, p.end)],
+      [p.claimer ? p.claimer + " from the club is coming" : "A club member is coming", at >= 1 ? "Claimed" : "We'll email you when someone claims it"],
+      ["Picked up", at >= 2 ? "On the way to " + p.dropOff : p.handoff ? "They'll knock and take it from you" : "From: " + p.spot],
+      ["Delivered to " + p.dropOff, at >= 3 ? "Thank you!" : ""]
+    ];
+    let track;
+    if (p.status === "Cancelled" || p.status === "Expired") {
+      track = '<li><b>Scheduled</b><small>' + R.esc(steps[0][1]) + '</small></li><li class="bad"><b>' +
+        (p.status === "Cancelled" ? "Cancelled" : "Missed: no member was free") + '</b><small>' +
+        (p.status === "Expired" ? "Sorry! Please bring the food inside." : "This pickup won't happen.") + "</small></li>";
+    } else {
+      track = steps.map((s, i) => '<li class="' + (i <= at ? "" : "todo") + '"><b>' + R.esc(s[0]) + "</b>" + (s[1] ? "<small>" + R.esc(s[1]) + "</small>" : "") + "</li>").join("");
+    }
+    const canCancel = p.status === "Open" || p.status === "Claimed";
+    box.innerHTML =
+      '<ul class="track">' + track + "</ul>" +
+      '<dl class="sum"><dt>Food</dt><dd>' + R.esc(p.food) + " · " + R.esc(p.amount) + "</dd>" +
+      "<dt>How</dt><dd>" + (p.handoff ? "Hand-off in person" : "Left at: " + R.esc(p.spot)) + "</dd></dl>" +
+      '<div class="err" id="err" role="alert"></div>' +
+      (canCancel ? '<div id="cancel-area"><button class="btn ghost" type="button" id="cancel">Cancel this pickup</button></div>' : "") +
+      (p.status === "Cancelled" || p.status === "Expired" || p.status === "Delivered" ? '<a class="btn" href="index.html">Schedule another pickup</a>' : "");
+    const c = document.getElementById("cancel");
+    if (c) c.addEventListener("click", () => {
+      document.getElementById("cancel-area").innerHTML = '<p><b>Cancel pickup #' + R.esc(p.id) + '?</b> ' + (p.status === "Claimed" ? "We'll let the member know not to come." : "") + '</p><div class="actions"><button class="btn" type="button" id="yes">Yes, cancel it</button><button class="btn ghost" type="button" id="no">Keep it</button></div>';
+      document.getElementById("no").addEventListener("click", () => render(p));
+      document.getElementById("yes").addEventListener("click", async e => {
+        e.target.disabled = true;
+        try { await R.call("cancel", { id: id, token: token }); load(); }
+        catch (err) { document.getElementById("err").textContent = err.message; e.target.disabled = false; }
+      });
+    });
+  }
+  load();
+}
+</script>
+</body>
+</html>
