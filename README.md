@@ -58,7 +58,8 @@ Use the club's or advisor's Google account for all of this, ideally a school acc
 1. In `site/config.js` set `API_URL` (step 1.6) and `GOOGLE_CLIENT_ID` (step 2.4).
 2. In `Code.gs` set `GOOGLE_CLIENT_ID` to the same value and `SITE_URL` to the site's address (ending in `/`).
    Then **Deploy > Manage deployments > edit > New version** so the URL stays the same.
-3. Push this repo to GitHub and turn on **Settings > Pages** with the `site` folder (or move its files to the root / a `docs` folder).
+3. Push this repo to GitHub and set **Settings > Pages > Source** to **GitHub Actions**.
+   `.github/workflows/pages.yml` then publishes the `site` folder on every push to `main`.
 
 ## How it works
 
