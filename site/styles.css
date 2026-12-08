@@ -139,3 +139,4 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);fo
 @media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.lift{margin-top:-20px}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .date{grid-column:1/-1}.choices,.row2{grid-template-columns:minmax(0,1fr)}.stats b{font-size:21px}}
 @media(prefers-reduced-motion:no-preference){.job,.panel{transition:border-color .2s}}
+.prose h2{font-family:Outfit,sans-serif;font-size:20px;margin:26px 0 8px}.prose p,.prose li{line-height:1.6}.prose ul{padding-left:20px;margin:0}
