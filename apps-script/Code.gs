@@ -1,7 +1,7 @@
 // RCOC Food Pickup: backend for the Ridgewood Community Outreach Club.
 //
-// Lives in the Apps Script project attached to the "RCOC Food Pickups" Google Sheet
-// (Extensions > Apps Script). Deployed as a web app: Execute as Me, Who has access: Anyone.
+// Lives in the "RCOC Food Pickup" Apps Script project and reads/writes the "RCOC Food Pickups"
+// Google Sheet named by SHEET_ID. Deployed as a web app: Execute as Me, Who has access: Anyone.
 // Paste the web app URL into site/config.js as API_URL. After editing this file, use
 // Deploy > Manage deployments > edit > New version so the URL stays the same.
 //
@@ -13,12 +13,14 @@
 // See README.md for the full setup steps.
 
 const CONFIG = {
+  // The "RCOC Food Pickups" Sheet (the long ID in its URL). Empty = the Sheet this script is attached to.
+  SHEET_ID: "1gx4BtRyn6b8hgWVfbaO3tNsG35C2RLyEppUGhb1EQEM",
   CLUB_NAME: "Ridgewood Community Outreach Club",
   SCHOOL_NAME: "Ridgewood High School",
-  SCHOOL_ADDRESS: "627 E Ridgewood Ave, Ridgewood, NJ 07450", // center of the pickup area: check this
+  SCHOOL_ADDRESS: "627 E Ridgewood Ave, Ridgewood, NJ 07450", // center of the 5-mile pickup area
   RADIUS_MILES: 5,
   DROP_OFF: "Families for Families in Wyckoff",
-  SITE_URL: "", // where the site is hosted, ending in "/", e.g. https://rcoc.github.io/rcoc-food-pickup/
+  SITE_URL: "https://nextgenknowledge.github.io/rcoc-food-pickup/", // where the site is hosted, ending in "/"
   GOOGLE_CLIENT_ID: "", // OAuth client ID for member sign-in (same value as in site/config.js)
   EXTRA_ALERT_EMAILS: [], // anyone besides officers who should get new-request alerts and the digest
   EARLIEST: "08:00",
@@ -339,7 +341,7 @@ function digest() {
 // ---------- one-time setup ----------
 
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book_();
   [["Pickups", PICKUP_HEADERS], ["Members", MEMBER_HEADERS]].forEach(([name, headers]) => {
     const sh = ss.getSheetByName(name) || ss.insertSheet(name);
     if (sh.getLastRow() === 0) {
@@ -364,8 +366,12 @@ function setup() {
 
 // ---------- sheet helpers ----------
 
+function book_() {
+  return CONFIG.SHEET_ID ? SpreadsheetApp.openById(CONFIG.SHEET_ID) : SpreadsheetApp.getActive();
+}
+
 function table_(name) {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(name);
+  const sheet = book_().getSheetByName(name);
   if (!sheet) fail_("The " + name + " tab is missing. Run setup() first.");
   const values = sheet.getDataRange().getDisplayValues();
   const headers = values[0];
