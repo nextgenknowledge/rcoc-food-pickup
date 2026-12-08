@@ -4,7 +4,7 @@ window.RCOC_CONFIG = {
   // the site then runs on made-up data saved only in this browser.
   API_URL: "https://script.google.com/macros/s/AKfycbyhqFVXjsekypPCaLoRYFnuXNk2h4llQmka2N-eZpUi7B1NF3t6RYjKHOQEYaKUxyyAEQ/exec",
   // OAuth client ID for member sign-in, from Google Cloud console (see README).
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "688603026964-u5tqvj3mnli361andk0rmenuoo8oh8hp.apps.googleusercontent.com",
 
   CLUB_NAME: "Ridgewood Community Outreach Club",
   SCHOOL_NAME: "Ridgewood High School",

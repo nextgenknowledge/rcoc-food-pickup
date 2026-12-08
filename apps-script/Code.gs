@@ -21,7 +21,7 @@ const CONFIG = {
   RADIUS_MILES: 5,
   DROP_OFF: "Families for Families in Wyckoff",
   SITE_URL: "https://nextgenknowledge.github.io/rcoc-food-pickup/", // where the site is hosted, ending in "/"
-  GOOGLE_CLIENT_ID: "", // OAuth client ID for member sign-in (same value as in site/config.js)
+  GOOGLE_CLIENT_ID: "688603026964-u5tqvj3mnli361andk0rmenuoo8oh8hp.apps.googleusercontent.com", // OAuth client ID for member sign-in (same value as in site/config.js)
   EXTRA_ALERT_EMAILS: [], // anyone besides officers who should get new-request alerts and the digest
   EARLIEST: "08:00",
   LATEST: "19:00",
